@@ -1,56 +1,41 @@
-Advent of Code[About][Events][Shop][Settings][Log Out]darkshoxx 8*
-   0x0000|2026[Calendar][AoC++][Sponsors][Leaderboards][Stats]
+Advent of Code[About][Events][Shop][Settings][Log Out]darkshoxx 12*
+       λy.2026[Calendar][AoC++][Sponsors][Leaderboards][Stats]
 Our sponsors help make Advent of Code possible:
-SerpApi - the web search API - Solved today's puzzle? Now build something real. Grab 1,000 free credits and connect to live search data via 150+ APIs.
---- Day 5: Rhythmic Factory ---
-You exit the mountain pass and turn the corner to arrive at some kind of large manufacturing facility. Although the facility produces a vast assortment of useful components, what you're here for today is multiple large tanks of magic smoke.
+Jane Street - We're a global trading firm with offices in New York, London, Hong Kong, Singapore, and Amsterdam. We use machine learning, statistics, distributed systems, and programmable hardware to trade on markets around the world.
+--- Day 7: Lava Flows ---
+The Elves bring the train to a stop at the base of a large volcano. An entire barrel of quantum uncertainty has been buried here under the ash and volcanic rock for security reasons.
 
-The Elves don't need any help loading the magic smoke onto the train, so you spend a few minutes exploring the interesting machines in the facility. In one room, a group of Elves is struggling to operate what appears to be a normal microwave.
+For additional security reasons (and definitely not just because the Elf responsible for bringing the shovel forgot to bring the shovel), the Elves didn't bring the shovel.
 
-As you approach, you discover that the Elves are just trying to figure out how to input the appropriate cook time for their lunch. Once you're close enough to read the button labels, you immediately realize the problem: this isn't actually a normal microwave at all. It's a fancy microwave.
+Fortunately, there is an emergency backup shovel nearby, which can be found by following the very convenient emergency backup shovel location instructions (your puzzle input) that one of the Elves keeps taped to the inside of his hat at all times.
 
-Fancy microwaves are similar to normal microwaves. They have a screen which can display digits, and they have buttons that let you input the cook time. However, one important difference is that fancy microwaves have unusual buttons (for optimized product experience ergonomics, apparently).
+The location instructions describe a set of 2D locations, each named by a unique sequence of capital letters. The locations are described in the following ways:
 
-The screen initially displays the value 0. The available buttons (your puzzle input) might be any of the following, where A and B are placeholders for numbers:
+X is at 123,456 means that location X is at coordinates 123,456.
+Y is -2,+8 from X means that location Y's coordinates can be found by starting at location X and then going -2,+8 from there. (So, if X were at 123,456, then Y would be at 121,464.)
+Z is between X and Y means that location Z is exactly halfway between locations X and Y. (So, if X were at 123,456 and Y were at 121,464, then Z would be at 122,460.)
+For example:
 
-[A]: When pressed, appends A to the displayed value. (If the displayed value was 0, it is replaced with A instead.) So, if the screen currently shows 0, pushing [3] once would change the value to 3, and pushing it a second time would change the value to 33.
-[*A]: When pressed, multiplies the displayed value by A. If the screen currently shows 0, pushing [*11] once would leave the value as 0; if the screen currently shows 123, pushing [*11] would change the value to 1353.
-[/A]: When pressed, divides the displayed value by A, rounded down. If the screen currently shows 118, pushing [/7] would change the value to 16; pushing [/7] again would change the value to 2.
-[A->B]: When pressed, replaces all instances of A in the displayed value with B. If the screen currently shows 101, pushing [1->8] would change the value to 808. If the screen currently shows 0, pushing [0->8] would change the value to 8.
-[oct]: When pressed, replaces the displayed value with the digits of its octal representation. If the screen currently shows 123, pushing [oct] would change the value to 173; pushing [oct] a second time would change the value to 255.
-[bksp]: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes 0 instead.) If the screen currently shows 26, pushing [bksp] would change the value to 2; pushing [bksp] a second time would change the value to 0, and pushing [bksp] again would leave the value as 0.
-Rather than call you every time they want to cook something in the microwave, the Elves would like to know every number that they can reach with at most three button presses (starting from the screen displaying 0).
+A is at 10606,13707
+B is +17,-161 from A
+C is -91,+60 from D
+E is at 10379,13888
+G is +0,-0 from H
+SHOVEL is between F and C
+F is at 9960,13817
+D is between E and B
+You can find the SHOVEL by following the instructions as necessary:
 
-For example, suppose the fancy microwave had these buttons:
+SHOVEL is between F and C. F is at 9960,13817, but C is unknown.
+C is -91,+60 from D, but the location of D is unknown.
+D is between E (at 10379,13888) and B (unknown).
+B is +17,-161 from A (which is at 10606,13707). So, B must be at 10623,13546.
+Now that B and E are known, D must be exactly halfway between them at 10501,13717.
+That means C must be at 10410,13777 (-91,+60 from D).
+Since SHOVEL is exactly halfway between F (9960,13817) and C, SHOVEL must be at 10185,13797.
+So, in this example, the SHOVEL is at 10185,13797.
 
-[9] [*9] [/2] [1->9] [oct] [bksp]
-Starting from 0, you could obtain the following numbers with at most three button presses (where each number is followed by an example method to obtain it):
-
-0: (no buttons pushed)
-1: [9][oct][bksp]
-2: [9][/2][/2]
-4: [9][/2]
-5: [9][oct][/2]
-8: [9][*9][bksp]
-9: [9]
-11: [9][oct]
-13: [9][oct][oct]
-36: [9][/2][*9]
-40: [9][*9][/2]
-49: [9][9][/2]
-81: [9][*9]
-89: [9][*9][1->9]
-99: [9][9]
-119: [9][oct][9]
-121: [9][*9][oct]
-143: [9][9][oct]
-729: [9][*9][*9]
-819: [9][*9][9]
-891: [9][9][*9]
-999: [9][9][9]
-The sum of all of these numbers (counting each distinct number only once) is 4268.
-
-Considering just the buttons on the Elves' fancy microwave, what is the sum of every number reachable in at most three button presses?
+As he hands you the document from the inside of his hat, the Elf warns you to be careful; there are a lot of extra unrelated instructions in there for non-shovel things. What are the coordinates of the SHOVEL?
 
 To begin, get your puzzle input.
 

@@ -3,7 +3,7 @@ from icecream import ic
 import math
 from pathlib import Path
 HERE = Path(__file__).parent
-INPUT = HERE / "input_medium.txt"
+INPUT = HERE / "input.txt"
 
 with open(INPUT, "r") as file_obj:
     full = file_obj.read()
@@ -154,24 +154,20 @@ def solve2():
         # edge and corners in four steps
         positions = []
         # north, west to east
-        positions.append((northwest,northwest))
-        for index in range(edge_length-2):
-            offset = index + level
+        for index in range(edge_length-1):
+            offset = index
             positions.append((northwest+ offset,northwest))
         # east, north to south
-        positions.append((southeast, northwest))
-        for index in range(edge_length-2):
-            offset = index + level
+        for index in range(edge_length-1):
+            offset = index
             positions.append((southeast,northwest + offset))
         # south, east to west
-        positions.append((southeast, southeast))
-        for index in range(edge_length-2):
-            offset = index + level
+        for index in range(edge_length-1):
+            offset = index
             positions.append((southeast - offset,southeast))
         # west, south to north
-        positions.append((northwest, southeast))
-        for index in range(edge_length-2):
-            offset = index + level
+        for index in range(edge_length-1):
+            offset = index
             positions.append((northwest,southeast-offset))
         # populate grid:
         ic(positions)
@@ -192,11 +188,14 @@ def solve2():
         ic(total_dict)
         ic(grid)
         level += 1
+    # catch the straggler
+    centerpiece = total_dict.popitem()[0]
+    grid[level-1][level-1] = centerpiece
     ic(unique_lamps)
     ic(side_length)
     for line in grid:
         print(line)
-    # Rest is linear algebra:    
+    # Rest is linear algebra (if you don't suck like me and need 3 attempts):    
     # Find rotation+reflection matrix R and translation vector t such that:
     # R*v1 + t = (47,30) = s1
     # R*v2 + t = (29,59) = s2
@@ -278,4 +277,46 @@ def solve2():
     # var = N%*%b
     # R = matrix(nrow=2,ncol=2,byrow=T,data=var[1:4])
     # t_vec = var[5:6]
+
+    # Third time's the charm
+    # Find rotation+reflection matrix R and translation vector t such that:
+    # R*v1 + t = (47,30) = s1
+    # R*v2 + t = (29,59) = s2
+    # R*v3 + t = (56,35) = s3
+    # R11*4 + R12*13 + t1 = 47
+    # R21*4 + R22*13 + t2 = 30
+
+    # R11*33 + R12*31 + t1 = 29
+    # R21*33 + R22*31 + t2 = 59
+    
+    # R11*9 + R12*4 + t1 = 56
+    # R21*9 + R22*4 + t2 = 35
+    # determine 6x6 matrix M such that M*vars = b
+    # b = (47, 30, 29, 59, 56, 35)
+    # vars = R11, R12, R21, R22, t1, t2
+    # M = 
+    # 4  13 0  0  1 0
+    # 0  0  4  13 0 1 
+    # 33 31 0  0  1 0
+    # 0  0  33 31 0 1
+    # 9  4  0  0  1 0
+    # 0  0  9  4  0 1 
+    # solve M -> N = M^-1
+    # N*b = var
+    # populate R and t with var
+    # calculate R*v2026 +t
+    # in R: 
+    # M = matrix(nrow=6,ncol=6,byrow=T,data=c(4,13,0,0,1,0,0,0,4,13,0,1,33,31,0,0,1,0,0,0,33,31,0,1,9,4,0,0,1,0,0,0,9,4,0,1))
+    # N = solve(M)
+    # b = c(47, 30, 29, 59, 56, 35)
+    # var = N%*%b
+    # R = matrix(nrow=2,ncol=2,byrow=T,data=var[1:4])
+    # t_vec = var[5:6]
+    # transform = function(vector){R%*%vector + t_vec}
+    # HELL YEAH
+    #     > transform(c(27,15))
+    #      [,1]
+    # [1,]   45
+    # [2,]   53
+    # > 
 solve2()
